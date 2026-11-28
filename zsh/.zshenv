@@ -14,3 +14,11 @@ export VISUAL="nvim"
 [[ -d "$HOME/Developer/flutter/bin" ]] && path=("$HOME/Developer/flutter/bin" $path)
 [[ -d "$HOME/go/bin" ]] && path+=("$HOME/go/bin")
 [[ -d "$HOME/.opencode/bin" ]] && path=("$HOME/.opencode/bin" $path)
+
+# Homebrew on Linux — ensure brew is on PATH in every shell invocation.
+# Login shells also run this via .zprofile; typeset -U keeps PATH deduplicated.
+# Note: `brew shellenv` is a no-op here (it checks HOMEBREW_PATH, not PATH),
+# so we add brew's bin/sbin directly.
+if [[ "$OSTYPE" != darwin* && -d /home/linuxbrew/.linuxbrew/bin ]]; then
+  path=("/home/linuxbrew/.linuxbrew/bin" "/home/linuxbrew/.linuxbrew/sbin" $path)
+fi
