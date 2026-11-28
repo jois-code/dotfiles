@@ -25,6 +25,9 @@ Unified, cross-platform (**macOS** and **Ubuntu/Debian**) configuration for **zs
 │   └── .zshrc              Interactive zsh config, cached compinit, aliases, plugins (~/.zshrc)
 ├── starship/
 │   └── starship.toml       Starship prompt config (~/.config/starship.toml)
+├── git/
+│   ├── .gitconfig          Global Git config (~/.gitconfig)
+│   └── .gitignore_global   Global Git ignore patterns (~/.gitignore_global)
 ├── install.sh              Idempotent cross-platform bootstrap + symlink script
 ├── .gitignore              Ignores .DS_Store, *.local, .zsh_history, automatic_backups, nvim.log
 ├── COMMANDS.md             Full shortcut cheat sheet across all tools
@@ -59,23 +62,25 @@ Existing non-symlink config files or directories are backed up with a timestamp 
 | `zsh/.zprofile` | `~/.zprofile` | macOS + Linux |
 | `zsh/.zshenv` | `~/.zshenv` | macOS + Linux |
 | `starship/starship.toml` | `~/.config/starship.toml` | macOS + Linux |
+| `git/.gitconfig` | `~/.gitconfig` | macOS + Linux |
+| `git/.gitignore_global` | `~/.gitignore_global` | macOS + Linux |
 | `karabiner/karabiner.json` | `~/.config/karabiner/karabiner.json` | macOS only |
 
 ## Platform Setup Notes
 
 ### macOS
 
-`install.sh` installs Homebrew if missing, CLI packages (`zsh`, `git`, `curl`, `unzip`, `neovim`, `tmux`, `ripgrep`, `fd`, `fzf`, `eza`, `lazygit`, `starship`, `atuin`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `python3`, `node`; `tar` is built into macOS), and casks (`ghostty`, `karabiner-elements`, `font-meslo-lg-nerd-font`, `font-jetbrains-mono-nerd-font`).
+`install.sh` installs Homebrew if missing, CLI packages (`zsh`, `git`, `git-lfs`, `curl`, `unzip`, `neovim`, `tmux`, `ripgrep`, `fd`, `fzf`, `eza`, `lazygit`, `starship`, `atuin`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `python3`, `node`; `tar` is built into macOS), and casks (`ghostty`, `karabiner-elements`, `font-meslo-lg-nerd-font`, `font-jetbrains-mono-nerd-font`).
 
 After linking, open **Karabiner-Elements** and enable its background services / Input Monitoring permissions in System Settings, then confirm the `dev` profile is selected.
 
 ### Ubuntu / Debian
 
-`install.sh` installs apt packages (`zsh`, `git`, `curl`, `tar`, `unzip`, `build-essential`, `tmux`, `ripgrep`, `fd-find`, `fzf`, `python3`, `python3-venv`, `python3-pip`, `python3-pytest`, `nodejs`, `npm`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, plus `xclip`/`wl-clipboard` if a GUI session is active), symlinks `fdfind` to `~/.local/bin/fd`, installs **Neovim 0.12+** directly from official GitHub releases (instead of distro apt packages), installs `starship`, `atuin`, `eza`, and `lazygit`, and optionally installs **MesloLGS NF** into `~/.local/share/fonts` on Linux desktops.
+`install.sh` installs apt packages (`zsh`, `git`, `git-lfs`, `curl`, `tar`, `unzip`, `build-essential`, `tmux`, `ripgrep`, `fd-find`, `fzf`, `python3`, `python3-venv`, `python3-pip`, `python3-pytest`, `nodejs`, `npm`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, plus `xclip`/`wl-clipboard` if a GUI session is active), symlinks `fdfind` to `~/.local/bin/fd`, installs **Neovim 0.12+** directly from official GitHub releases (instead of distro apt packages), installs `starship`, `atuin`, `eza`, and `lazygit`, and optionally installs **MesloLGS NF** into `~/.local/share/fonts` on Linux desktops.
 
 ## Machine-Local Config & Secrets
 
-Do not commit API keys or machine-specific secrets to this repository. Put them in `~/.zshrc.local` (for example `export TOKENHARBOR_API_KEY="..."`), which is untracked and automatically sourced by `zsh/.zshrc` if readable.
+Do not commit API keys or machine-specific secrets to this repository. Put shell secrets/overrides in `~/.zshrc.local` (for example `export TOKENHARBOR_API_KEY="..."`), which is untracked and sourced by `zsh/.zshrc` if readable, and put machine-specific Git overrides (work email, signing keys, credential helpers) in `~/.gitconfig.local`, included by `git/.gitconfig`.
 
 ## Single-Source Ghostty 16-Color Theme
 

@@ -24,6 +24,7 @@ This repository is a unified, cross-platform (**macOS** and **Ubuntu/Debian**) d
 - `karabiner/karabiner.json` (`~/.config/karabiner/karabiner.json`) — macOS-only Karabiner-Elements config (`dev` + `gaming` profiles)
 - `zsh/.zshenv`, `zsh/.zprofile`, `zsh/.zshrc` (`~/.zshenv`, `~/.zprofile`, `~/.zshrc`) — Cross-platform zsh startup & interactive setup
 - `starship/starship.toml` (`~/.config/starship.toml`) — Starship prompt configuration
+- `git/.gitconfig`, `git/.gitignore_global` (`~/.gitconfig`, `~/.gitignore_global`) — Cross-platform Git config & global ignores (with `~/.gitconfig.local` include)
 - `install.sh` — Idempotent cross-platform bootstrap and symlink script (`--links-only` supported)
 - `.gitignore` — Ignores `.DS_Store`, `*.local`, `*.bak.*`, `.zsh_history`, `.zcompdump*`, `karabiner/automatic_backups/`, `nvim.log`
 - `COMMANDS.md` — Full shortcut cheat sheet across Karabiner, Ghostty, zsh, tmux, and Neovim
@@ -73,4 +74,7 @@ python3 -m json.tool karabiner/karabiner.json >/dev/null
 
 # 4. Validate tmux config syntax
 tmux -L testcfg -f tmux/.tmux.conf new-session -d -s val "sleep 2" && tmux -L testcfg kill-server
+
+# 5. Validate Git config parsing
+git config --file git/.gitconfig --list >/dev/null
 ```

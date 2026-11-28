@@ -89,6 +89,7 @@ install_macos_packages() {
   local formulae=(
     zsh
     git
+    git-lfs
     curl
     unzip
     neovim
@@ -303,6 +304,7 @@ install_ubuntu_packages() {
   local apt_pkgs=(
     zsh
     git
+    git-lfs
     curl
     tar
     unzip
@@ -384,6 +386,8 @@ create_symlinks() {
   link_file "$DOTFILES_DIR/zsh/.zprofile"        "$HOME/.zprofile"
   link_file "$DOTFILES_DIR/zsh/.zshenv"          "$HOME/.zshenv"
   link_file "$DOTFILES_DIR/starship/starship.toml" "$HOME/.config/starship.toml"
+  link_file "$DOTFILES_DIR/git/.gitconfig"         "$HOME/.gitconfig"
+  link_file "$DOTFILES_DIR/git/.gitignore_global"  "$HOME/.gitignore_global"
 
   if [[ "$PLATFORM" == "macos" ]]; then
     link_file "$DOTFILES_DIR/karabiner/karabiner.json" "$HOME/.config/karabiner/karabiner.json"
@@ -475,7 +479,7 @@ maybe_sync_nvim() {
 print_next_steps() {
   printf '\n'
   log "Done! Next steps:"
-  printf '  1. Put secrets and machine-local overrides (e.g., TOKENHARBOR_API_KEY) in ~/.zshrc.local\n'
+  printf '  1. Put secrets and machine-local overrides in ~/.zshrc.local and ~/.gitconfig.local\n'
   printf '  2. Start a fresh login shell: exec zsh -l\n'
   printf '  3. Reload tmux (inside tmux: Caps+g then r, or: tmux source-file ~/.tmux.conf)\n'
   printf '  4. Reload or restart Ghostty (macOS: Cmd+Shift+,)\n'
