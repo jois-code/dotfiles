@@ -1,0 +1,71 @@
+# Ghostty configuration
+# Docs: https://ghostty.org/docs/config
+# Edit this file, then press Cmd+Shift+, inside Ghostty to reload.
+# Validate with: ghostty +validate-config
+
+# ---------------------------------------------------------------- Appearance
+
+theme = Aura
+
+# Installed on your machine (check with `ghostty +list-fonts`)
+font-family = MesloLGS NF
+font-size = 16
+# Thicker strokes look better on macOS Retina displays
+font-thicken = true
+
+# Padding inside the window
+window-padding-x = 10
+window-padding-y = 10
+window-padding-balance = true
+
+# Blur/transparency: set background-opacity below 1 to enable
+background-opacity = 0.90
+background-blur = true
+
+# Cursor
+cursor-style = block
+cursor-style-blink = true
+
+# --------------------------------------------------------------- macOS window
+
+# Transparent | tabs | titlebar | hidden
+macos-titlebar-style = tabs
+# Use Option as Alt for shell shortcuts (alt+b, alt+f, etc.)
+macos-option-as-alt = true
+# Cmd+Q asks before closing windows with running processes
+confirm-close-surface = true
+
+# ------------------------------------------------------------------ Behavior
+
+# How much scrollback to keep (bytes; tmux handles pane scrollback)
+scrollback-limit-bytes = 10000000
+
+# Allow OSC 52 clipboard over SSH / tmux without prompts
+clipboard-read = allow
+clipboard-write = allow
+
+# Keep the working directory when opening new tabs/windows
+window-inherit-working-directory = true
+tab-inherit-working-directory = true
+
+# Hide the mouse pointer while typing
+mouse-hide-while-typing = true
+
+# Copy on select, like a classic terminal
+copy-on-select = clipboard
+
+# Notify when a long command finishes while unfocused
+notify-on-command-finish = unfocused
+notify-on-command-finish-after = 10s
+
+# --------------------------------------------------------------- Keybindings
+# Format: keybind = <modifiers>+<key>=<action>
+# List all actions: ghostty +list-actions
+# See current binds: ghostty +list-keybinds
+
+# Reload config without restarting
+keybind = super+shift+comma=reload_config
+# Open this file in your editor
+keybind = super+shift+e=open_config:os_open
+# Quick terminal (dropdown) toggle
+keybind = super+grave_accent=toggle_quick_terminal

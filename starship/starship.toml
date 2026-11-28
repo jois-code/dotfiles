@@ -1,0 +1,10 @@
+format = "$directory$git_branch$git_status$cmd_duration$character"
+add_newline = false
+
+[directory]
+style = "blue bold"
+
+[character]
+success_symbol = "[❯](green)"
+error_symbol = "[❯](red)"
+
