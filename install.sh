@@ -381,6 +381,10 @@ link_file() {
 create_symlinks() {
   link_file "$DOTFILES_DIR/nvim"                 "$HOME/.config/nvim"
   link_file "$DOTFILES_DIR/ghostty/config"       "$HOME/.config/ghostty/config"
+  # foot is a Wayland terminal (Linux only); Ghostty remains the macOS terminal.
+  if [[ "$PLATFORM" != "macos" ]]; then
+    link_file "$DOTFILES_DIR/foot/foot.ini"      "$HOME/.config/foot/foot.ini"
+  fi
   link_file "$DOTFILES_DIR/tmux/.tmux.conf"      "$HOME/.tmux.conf"
   link_file "$DOTFILES_DIR/zsh/.zshrc"           "$HOME/.zshrc"
   link_file "$DOTFILES_DIR/zsh/.zprofile"        "$HOME/.zprofile"

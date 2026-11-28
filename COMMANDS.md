@@ -15,7 +15,7 @@ Switch `theme = ...` in [ghostty/config](ghostty/config) (`Cmd+Shift+,` to reloa
 
 ---
 
-## 2. Ghostty (`ghostty/config` → `~/.config/ghostty/config`)
+## 2. Ghostty (`ghostty/config` → `~/.config/ghostty/config`, macOS)
 
 | Shortcut | Action |
 | --- | --- |
@@ -24,6 +24,26 @@ Switch `theme = ...` in [ghostty/config](ghostty/config) (`Cmd+Shift+,` to reloa
 | `Cmd + Shift + E` | Open Ghostty config in editor |
 | `Option + Left` / `Right` | Jump backward / forward one word in shell input |
 | `Option` | Acts as `Alt` (`M-`) for tmux and Neovim |
+
+---
+
+## 3. foot (`foot/foot.ini` → `~/.config/foot/foot.ini`, Linux/Wayland)
+
+foot is the Wayland-native terminal used on the Linux VM instead of Ghostty. It mirrors the Ghostty theme (Aura) so colors stay consistent across terminals, tmux, and Neovim.
+
+| Shortcut | Action |
+| --- | --- |
+| `Control+Shift+c` | Copy selection to clipboard |
+| `Control+Shift+v` | Paste from clipboard |
+| `Shift+Insert` | Paste from primary selection |
+| `Control+Shift+n` | Spawn a new terminal |
+| `Control+Shift+r` | Start scrollback search |
+| `Control+plus` / `Control+minus` | Increase / decrease font size |
+| `Control+0` | Reset font size |
+| `Alt+Left` / `Right` | Jump backward / forward one word in shell input |
+| `Alt` | Acts as `Meta` (`M-`) for tmux and Neovim |
+
+Reload config: edit `foot/foot.ini`, then restart foot (foot picks up changes automatically).
 
 ---
 

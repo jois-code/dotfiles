@@ -5,3 +5,4 @@
 .zcompdump*
 karabiner/automatic_backups/
 nvim.log
+lazy-lock.json

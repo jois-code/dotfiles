@@ -13,6 +13,8 @@ Unified, cross-platform (**macOS** and **Ubuntu/Debian**) configuration for **zs
 │   └── lua/
 │       ├── config/         options.lua, keymaps.lua, autocmds.lua, lazy.lua
 │       └── plugins/        ui.lua, editor.lua, lsp.lua, git.lua, dap.lua, test.lua
+├── foot/
+│   └── foot.ini            foot terminal config (~/.config/foot/foot.ini, Linux/Wayland)
 ├── ghostty/
 │   └── config              Ghostty terminal config (~/.config/ghostty/config)
 ├── tmux/
@@ -57,6 +59,7 @@ Existing non-symlink config files or directories are backed up with a timestamp 
 | --- | --- | --- |
 | `nvim/` | `~/.config/nvim` | macOS + Linux |
 | `ghostty/config` | `~/.config/ghostty/config` | macOS + Linux |
+| `foot/foot.ini` | `~/.config/foot/foot.ini` | Linux/Wayland only |
 | `tmux/.tmux.conf` | `~/.tmux.conf` | macOS + Linux |
 | `zsh/.zshrc` | `~/.zshrc` | macOS + Linux |
 | `zsh/.zprofile` | `~/.zprofile` | macOS + Linux |
@@ -77,6 +80,8 @@ After linking, open **Karabiner-Elements** and enable its background services / 
 ### Ubuntu / Debian
 
 `install.sh` installs apt packages (`zsh`, `git`, `git-lfs`, `curl`, `tar`, `unzip`, `build-essential`, `tmux`, `ripgrep`, `fd-find`, `fzf`, `python3`, `python3-venv`, `python3-pip`, `python3-pytest`, `nodejs`, `npm`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, plus `xclip`/`wl-clipboard` if a GUI session is active), symlinks `fdfind` to `~/.local/bin/fd`, installs **Neovim 0.12+** directly from official GitHub releases (instead of distro apt packages), installs `starship`, `atuin`, `eza`, and `lazygit`, and optionally installs **MesloLGS NF** into `~/.local/share/fonts` on Linux desktops.
+
+**foot** is symlinked on Linux/Wayland only (`~/.config/foot/foot.ini`). It is **not** installed by `install.sh` — install it yourself (e.g. `sudo apt install foot` on Ubuntu/Debian) since it is a Wayland-native terminal and not available via Homebrew on macOS.
 
 ## Machine-Local Config & Secrets
 
