@@ -12,7 +12,7 @@ This repository is a unified, cross-platform (**macOS** and **Ubuntu/Debian**) d
   - `lua/config/keymaps.lua` — Global editing/window/buffer keymaps, native `:terminal` toggle helper (`toggle_term`), `:KeyMap [filter]` floating cheat sheet, `LspAttach` buffer-local bindings
   - `lua/config/autocmds.lua` — Yank highlight, save-time trailing whitespace trim (skipping markdown), cursor restore, resize equalize, `q` close for utility buffers, terminal buffer cleanup
   - `lua/config/lazy.lua` — `lazy.nvim` bootstrap and performance/RTP config
-  - `lua/plugins/ui.lua` — `lualine.nvim` (transparent 16-color ANSI theme)
+  - `lua/plugins/ui.lua` — `lualine.nvim` and `bufferline.nvim` (transparent 16-color ANSI themes)
   - `lua/plugins/editor.lua` — `nvim-treesitter` (`main` branch) + `nvim-treesitter-textobjects`, `telescope.nvim` (+ `fzf-native`, `ui-select`), `nvim-tree.lua`, `nvim-autopairs`, `nvim-surround`, `nvim-ts-autotag`, `flash.nvim`
   - `lua/plugins/lsp.lua` — `mason.nvim`, `mason-lspconfig.nvim`, `nvim-lspconfig` (`vim.lsp.config`/`vim.lsp.enable`), `conform.nvim`, `nvim-lint`, `blink.cmp`
   - `lua/plugins/git.lua` — `gitsigns.nvim`, `diffview.nvim`
@@ -34,7 +34,7 @@ This repository is a unified, cross-platform (**macOS** and **Ubuntu/Debian**) d
 ## Architectural Rules (Preserve Unless Explicitly Asked)
 
 1. **Single-source Ghostty 16-color theme:**
-   - Neovim intentionally uses `opt.termguicolors = false` with `apply_ansi_theme()` (`nvim/lua/config/options.lua`) and a transparent 16-color ANSI `lualine` theme (`nvim/lua/plugins/ui.lua`).
+   - Neovim intentionally uses `opt.termguicolors = false` with `apply_ansi_theme()` (`nvim/lua/config/options.lua`) and transparent 16-color ANSI themes for `lualine` and `bufferline` (`nvim/lua/plugins/ui.lua`).
    - `tmux/.tmux.conf` uses `bg=default,fg=default` and ANSI palette names (`blue`, `cyan`, `brightblack`, etc.).
    - **Do not** re-enable `termguicolors = true`, add RGB colorscheme plugins, or hardcode hex colors in tmux/Neovim—switching `theme = ...` in `ghostty/config` must keep updating all three automatically.
    - `foot/foot.ini` mirrors Ghostty's Aura palette for Linux/Wayland VMs; if you change `theme = ...` in `ghostty/config`, update `foot/foot.ini` `[colors]` to match.

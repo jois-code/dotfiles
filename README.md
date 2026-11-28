@@ -93,7 +93,7 @@ Ghostty controls the color palette for **Ghostty, tmux, and Neovim** together vi
 
 - `ghostty/config` sets `theme = Aura`, `font-family = MesloLGS NF`, and `background-opacity = 0.90`.
 - `tmux/.tmux.conf` uses `bg=default,fg=default` and ANSI palette names (`blue`, `cyan`, `brightblack`, etc.).
-- `nvim/lua/config/options.lua` sets `opt.termguicolors = false` with `apply_ansi_theme()`, and `nvim/lua/plugins/ui.lua` configures a transparent 16-color ANSI `lualine` theme.
+- `nvim/lua/config/options.lua` sets `opt.termguicolors = false` with `apply_ansi_theme()`, and `nvim/lua/plugins/ui.lua` configures transparent 16-color ANSI themes for `lualine` and `bufferline`.
 
 Changing `theme = ...` in Ghostty (`Cmd+Shift+,` to reload) updates Ghostty, tmux, and Neovim together automatically.
 
@@ -115,7 +115,7 @@ Leader is `Space`. Run `:KeyMap [filter]` inside Neovim to browse active keymaps
 | --- | --- |
 | `<Esc>` | Clear search highlight |
 | `<C-h/j/k/l>` | Move between windows |
-| `<Tab>` / `<S-Tab>` | Next / previous buffer |
+| `<Tab>` / `<S-Tab>` / `<leader>bp` | Next / previous / pin buffer |
 | `<leader>w` / `<leader>q` / `<leader>Q` | Save / quit / quit all |
 | `<leader>bd` / `<leader>bo` / `<leader>bn` | Delete / delete others / new buffer |
 | `<leader>sv` / `<leader>sh` / `<leader>sc` / `<leader>so` / `<leader>se` | Split vertical / horizontal / close / only / equalize |

@@ -108,7 +108,8 @@ Run **`:KeyMap [filter]`** inside Neovim anytime (e.g. `:KeyMap git`) to browse 
 | `<A-j>` / `<A-k>` | Move current line / visual selection down / up |
 | `<` / `>` (Visual) | Indent left / right without losing selection |
 | `p` (Visual) | Paste without overwriting yank register |
-| `<Tab>` / `<S-Tab>` | Next / previous buffer |
+| `<Tab>` / `<S-Tab>` | Next / previous buffer (bufferline) |
+| `<leader>bp` | Pin / unpin buffer |
 | `<leader>bd` / `<leader>bo` / `<leader>bn` | Delete buffer (keep layout) / delete others / new buffer |
 | `<leader>w` / `<leader>q` / `<leader>Q` | Save (`buftype`-safe) / quit window / quit all |
 | `<leader>sv` / `sh` / `sc` / `so` / `se` | Vertical / horizontal / close / close others / equalize splits |
