@@ -20,6 +20,7 @@ This repository is a unified, cross-platform (**macOS** and **Ubuntu/Debian**) d
   - `lua/plugins/test.lua` — `neotest`, `neotest-python`
   - `stylua.toml` — Lua formatting rules (2-space indent, width 120, double quotes, always call parentheses)
 - `ghostty/config` (`~/.config/ghostty/config`) — Ghostty configuration (single source of truth for the terminal color theme)
+- `foot/foot.ini` (`~/.config/foot/foot.ini`) — Wayland-native Linux terminal configuration (mirrors Ghostty's Aura 16-color palette)
 - `tmux/.tmux.conf` (`~/.tmux.conf`) — tmux configuration (`C-g` prefix, ANSI transparent status bar, popups)
 - `karabiner/karabiner.json` (`~/.config/karabiner/karabiner.json`) — macOS-only Karabiner-Elements config (`dev` + `gaming` profiles)
 - `zsh/.zshenv`, `zsh/.zprofile`, `zsh/.zshrc` (`~/.zshenv`, `~/.zprofile`, `~/.zshrc`) — Cross-platform zsh startup & interactive setup
@@ -36,6 +37,7 @@ This repository is a unified, cross-platform (**macOS** and **Ubuntu/Debian**) d
    - Neovim intentionally uses `opt.termguicolors = false` with `apply_ansi_theme()` (`nvim/lua/config/options.lua`) and a transparent 16-color ANSI `lualine` theme (`nvim/lua/plugins/ui.lua`).
    - `tmux/.tmux.conf` uses `bg=default,fg=default` and ANSI palette names (`blue`, `cyan`, `brightblack`, etc.).
    - **Do not** re-enable `termguicolors = true`, add RGB colorscheme plugins, or hardcode hex colors in tmux/Neovim—switching `theme = ...` in `ghostty/config` must keep updating all three automatically.
+   - `foot/foot.ini` mirrors Ghostty's Aura palette for Linux/Wayland VMs; if you change `theme = ...` in `ghostty/config`, update `foot/foot.ini` `[colors]` to match.
 2. **Keep the Neovim setup lean and unified:**
    - Prefer Neovim 0.12 built-ins over plugins (`gc` commenting, `vim.lsp.config`/`vim.lsp.enable`, `:terminal` helpers, `leadmultispace` indent guides, `:KeyMap`).
    - Lazy-load plugins via `keys`, `cmd`, `ft`, or `InsertEnter`/`BufReadPre` wherever possible.
@@ -77,4 +79,7 @@ tmux -L testcfg -f tmux/.tmux.conf new-session -d -s val "sleep 2" && tmux -L te
 
 # 5. Validate Git config parsing
 git config --file git/.gitconfig --list >/dev/null
+
+# 6. Validate foot config (Linux)
+command -v foot >/dev/null && foot -C || true
 ```

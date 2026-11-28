@@ -1,6 +1,6 @@
 # Commands & Shortcuts Cheat Sheet
 
-Stack: **Ghostty + tmux + Neovim + zsh/Starship** (+ **Karabiner-Elements** on macOS).  
+Stack: **Ghostty / foot + tmux + Neovim + zsh/Starship** (+ **Karabiner-Elements** on macOS).  
 Switch `theme = ...` in [ghostty/config](ghostty/config) (`Cmd+Shift+,` to reload) and Ghostty, tmux, and Neovim all update together via the 16-color ANSI palette.
 
 ---
@@ -15,7 +15,7 @@ Switch `theme = ...` in [ghostty/config](ghostty/config) (`Cmd+Shift+,` to reloa
 
 ---
 
-## 2. Ghostty (`ghostty/config` → `~/.config/ghostty/config`, macOS)
+## 2. Ghostty (`ghostty/config` → `~/.config/ghostty/config`)
 
 | Shortcut | Action |
 | --- | --- |
@@ -43,11 +43,11 @@ foot is the Wayland-native terminal used on the Linux VM instead of Ghostty. It 
 | `Alt+Left` / `Right` | Jump backward / forward one word in shell input |
 | `Alt` | Acts as `Meta` (`M-`) for tmux and Neovim |
 
-Reload config: edit `foot/foot.ini`, then restart foot (foot picks up changes automatically).
+Reload config: edit `foot/foot.ini` and open a new `foot` window (or restart `foot`; existing windows do not live-reload).
 
 ---
 
-## 3. Shell (`zsh/.zshrc`, `zsh/.zprofile`, `zsh/.zshenv`, `starship/starship.toml`)
+## 4. Shell (`zsh/.zshrc`, `zsh/.zprofile`, `zsh/.zshenv`, `starship/starship.toml`)
 
 | Shortcut / Alias | Action |
 | --- | --- |
@@ -60,7 +60,7 @@ Reload config: edit `foot/foot.ini`, then restart foot (foot picks up changes au
 
 ---
 
-## 4. tmux (`tmux/.tmux.conf` → `~/.tmux.conf`)
+## 5. tmux (`tmux/.tmux.conf` → `~/.tmux.conf`)
 
 **Prefix:** `Caps + g` (`C-g`). Tap `Caps + g` twice to pass literal `Ctrl+g` to an app.
 
@@ -90,7 +90,7 @@ Reload config: edit `foot/foot.ini`, then restart foot (foot picks up changes au
 
 ---
 
-## 5. Neovim (`nvim/` → `~/.config/nvim`)
+## 6. Neovim (`nvim/` → `~/.config/nvim`)
 
 **Leader:** `Space`  
 Run **`:KeyMap [filter]`** inside Neovim anytime (e.g. `:KeyMap git`) to browse all active keymaps in a floating window.
