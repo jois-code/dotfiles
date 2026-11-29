@@ -167,6 +167,8 @@ fi
 
 if command -v atuin >/dev/null 2>&1; then
   eval "$(atuin init zsh --disable-up-arrow)"
+  # Keep Ctrl+R Atuin search, but avoid spawning `atuin search` on every keystroke
+  ZSH_AUTOSUGGEST_STRATEGY=(history)
 fi
 
 # Zsh plugins (fast file-existence checks across Apple Silicon, Intel, and Ubuntu)
