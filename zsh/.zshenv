@@ -22,3 +22,4 @@ export VISUAL="nvim"
 if [[ "$OSTYPE" != darwin* && -d /home/linuxbrew/.linuxbrew/bin ]]; then
   path=("/home/linuxbrew/.linuxbrew/bin" "/home/linuxbrew/.linuxbrew/sbin" $path)
 fi
+[[ -r "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
