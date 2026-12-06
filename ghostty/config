@@ -9,7 +9,7 @@ theme = Aura
 
 # Installed on your machine (check with `ghostty +list-fonts`)
 font-family = MesloLGS NF
-font-size = 16
+font-size = 12
 # Thicker strokes look better on macOS Retina displays
 font-thicken = true
 
