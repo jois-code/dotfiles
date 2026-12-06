@@ -1,6 +1,6 @@
 # dotfiles
 
-Unified, cross-platform (**macOS** and **Ubuntu/Debian**) configuration for **zsh**, **Starship**, **Ghostty**, **tmux**, **Neovim 0.12+**, and **Karabiner-Elements** (macOS).
+Unified, cross-platform (**macOS** and **Ubuntu/Debian**) configuration for **zsh**, **Starship**, **Ghostty**, **tmux**, **Neovim 0.12+**, **Karabiner-Elements**, and **AeroSpace** (macOS).
 
 ## Layout
 
@@ -21,6 +21,8 @@ Unified, cross-platform (**macOS** and **Ubuntu/Debian**) configuration for **zs
 │   └── .tmux.conf          tmux config (~/.tmux.conf)
 ├── karabiner/
 │   └── karabiner.json      Karabiner-Elements profiles (~/.config/karabiner/karabiner.json, macOS)
+├── aerospace/
+│   └── .aerospace.toml     AeroSpace tiling WM config (~/.aerospace.toml, macOS)
 ├── zsh/
 │   ├── .zshenv             PATH deduplication, EDITOR/VISUAL, user-local bins (~/.zshenv)
 │   ├── .zprofile           Login shell env, Homebrew, macOS SDK/tool paths (~/.zprofile)
@@ -68,14 +70,15 @@ Existing non-symlink config files or directories are backed up with a timestamp 
 | `git/.gitconfig` | `~/.gitconfig` | macOS + Linux |
 | `git/.gitignore_global` | `~/.gitignore_global` | macOS + Linux |
 | `karabiner/karabiner.json` | `~/.config/karabiner/karabiner.json` | macOS only |
+| `aerospace/.aerospace.toml` | `~/.aerospace.toml` | macOS only |
 
 ## Platform Setup Notes
 
 ### macOS
 
-`install.sh` installs Homebrew if missing, CLI packages (`zsh`, `git`, `git-lfs`, `curl`, `unzip`, `neovim`, `tmux`, `ripgrep`, `fd`, `fzf`, `eza`, `lazygit`, `starship`, `atuin`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `python3`, `node`; `tar` is built into macOS), and casks (`ghostty`, `karabiner-elements`, `font-meslo-lg-nerd-font`, `font-jetbrains-mono-nerd-font`).
+`install.sh` installs Homebrew if missing, CLI packages (`zsh`, `git`, `git-lfs`, `curl`, `unzip`, `neovim`, `tmux`, `ripgrep`, `fd`, `fzf`, `eza`, `lazygit`, `starship`, `atuin`, `zsh-autosuggestions`, `zsh-syntax-highlighting`, `python3`, `node`; `tar` is built into macOS), and casks (`ghostty`, `karabiner-elements`, `aerospace`, `font-meslo-lg-nerd-font`, `font-jetbrains-mono-nerd-font`).
 
-After linking, open **Karabiner-Elements** and enable its background services / Input Monitoring permissions in System Settings, then confirm the `dev` profile is selected.
+After linking, open **Karabiner-Elements** and **AeroSpace**, enable their background services / Accessibility / Input Monitoring permissions in System Settings, and confirm the `dev` profile is selected.
 
 ### Ubuntu / Debian
 
@@ -129,6 +132,6 @@ Leader is `Space`. Run `:KeyMap [filter]` inside Neovim to browse active keymaps
 | `<leader>tt` / `<leader>tf` / `<leader>tv` / `<leader>th` / `<leader>tg` | Built-in terminal (toggle/float/vert/horiz) / lazygit |
 | `<leader>Db` / `<leader>Dc` / `<leader>Du` / `<leader>Di` / `<leader>Do` / `<leader>DO` / `<leader>Dr` | Debug breakpoint / continue / UI / step / REPL |
 | `<leader>Tr` / `<leader>Tf` / `<leader>Ts` / `<leader>To` | Run test / file / summary / output |
-| `<leader>ti` | Toggle completion |
+| `<leader>ti` / `<leader>tI` | Toggle completion (buffer) / Intellisense (global) |
 
 Treesitter text objects: `af`/`if` (function), `ac`/`ic` (class), `aa`/`ia` (parameter); `]f`/`[f` and `]c`/`[c` jump between functions/classes.

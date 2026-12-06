@@ -23,6 +23,7 @@ This repository is a unified, cross-platform (**macOS** and **Ubuntu/Debian**) d
 - `foot/foot.ini` (`~/.config/foot/foot.ini`) — Wayland-native Linux terminal configuration (mirrors Ghostty's Aura 16-color palette)
 - `tmux/.tmux.conf` (`~/.tmux.conf`) — tmux configuration (`C-g` prefix, ANSI transparent status bar, popups)
 - `karabiner/karabiner.json` (`~/.config/karabiner/karabiner.json`) — macOS-only Karabiner-Elements config (`dev` + `gaming` profiles)
+- `aerospace/.aerospace.toml` (`~/.aerospace.toml`) — macOS-only AeroSpace tiling window manager config (`cmd-ctrl` bindings)
 - `zsh/.zshenv`, `zsh/.zprofile`, `zsh/.zshrc` (`~/.zshenv`, `~/.zprofile`, `~/.zshrc`) — Cross-platform zsh startup & interactive setup
 - `starship/starship.toml` (`~/.config/starship.toml`) — Starship prompt configuration
 - `git/.gitconfig`, `git/.gitignore_global` (`~/.gitconfig`, `~/.gitignore_global`) — Cross-platform Git config & global ignores (with `~/.gitconfig.local` include)
@@ -46,7 +47,8 @@ This repository is a unified, cross-platform (**macOS** and **Ubuntu/Debian**) d
    - Never leave stray `nvim.log` untracked in `~/dotfiles` or `~/dotfiles/nvim`.
 3. **Cross-app keybinding boundaries:**
    - **tmux prefix:** `C-g` (`Caps+g` via Karabiner-Elements). Do **not** bind `<C-g>` in Neovim.
-   - **Shell word navigation:** `Alt+Left` and `Alt+Right` (`esc:b`/`esc:f` in Ghostty) must remain unbound in tmux and Neovim, and `zsh/.zshrc` must keep `bindkey -e` so shell word navigation works even with `EDITOR=nvim`.
+   - **Shell word navigation:** `Alt+Left` and `Alt+Right` (`esc:b`/`esc:f` in Ghostty) must remain unbound in tmux, Neovim, and AeroSpace, and `zsh/.zshrc` must keep `bindkey -e` so shell word navigation works even with `EDITOR=nvim`.
+   - **AeroSpace (macOS):** Global window manager hotkeys use `cmd-ctrl` (leaving `alt` free for tmux `M-1..9`, `M-[`, `M-]` and Neovim `<A-j>`/`<A-k>`).
    - **tmux root binds:** `M-1..9`, `M-[`, `M-]` belong to tmux window switching.
    - **Neovim:** `<A-j>`/`<A-k>` move lines/selections; `<C-h/j/k/l>` navigate Neovim splits; `<C-Space>` triggers `blink.cmp`.
 4. **Cross-platform, portable, and secret-free shell/install configs:**

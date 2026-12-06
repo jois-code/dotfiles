@@ -129,6 +129,9 @@ install_macos_packages() {
   if ! brew list --cask karabiner-elements >/dev/null 2>&1 && [[ ! -d /Applications/Karabiner-Elements.app ]]; then
     missing_casks+=(karabiner-elements)
   fi
+  if ! brew list --cask aerospace >/dev/null 2>&1 && [[ ! -d /Applications/AeroSpace.app ]]; then
+    missing_casks+=(aerospace)
+  fi
   if ! brew list --cask font-meslo-lg-nerd-font >/dev/null 2>&1 &&
      ! compgen -G "$HOME/Library/Fonts/*Meslo*" >/dev/null 2>&1 &&
      ! compgen -G "/Library/Fonts/*Meslo*" >/dev/null 2>&1; then
@@ -395,6 +398,7 @@ create_symlinks() {
 
   if [[ "$PLATFORM" == "macos" ]]; then
     link_file "$DOTFILES_DIR/karabiner/karabiner.json" "$HOME/.config/karabiner/karabiner.json"
+    link_file "$DOTFILES_DIR/aerospace/.aerospace.toml" "$HOME/.aerospace.toml"
   fi
 }
 
@@ -488,8 +492,8 @@ print_next_steps() {
   printf '  3. Reload tmux (inside tmux: Caps+g then r, or: tmux source-file ~/.tmux.conf)\n'
   printf '  4. Reload or restart Ghostty (macOS: Cmd+Shift+,)\n'
   if [[ "$PLATFORM" == "macos" ]]; then
-    printf '  5. Open Karabiner-Elements, allow its background services/Input Monitoring in System Settings,\n'
-    printf '     and verify the "dev" profile is active (Caps Lock -> tap Esc / hold Ctrl)\n'
+    printf '  5. Open Karabiner-Elements and AeroSpace, allow Accessibility/Input Monitoring in System Settings,\n'
+    printf '     and verify Karabiner "dev" profile is active (Caps Lock -> tap Esc / hold Ctrl)\n'
   fi
   printf '  6. Launch nvim so Mason finishes installing LSP servers, formatters, and linters (:checkhealth)\n'
 }

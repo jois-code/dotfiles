@@ -1,0 +1,190 @@
+# ~/.aerospace.toml  (or ~/.config/aerospace/aerospace.toml)
+#
+# Tuned for: MacBook Air M4 + BenQ external, Ghostty + tmux + Neovim,
+# Caps Lock = Esc (tap) / Ctrl (hold) via Karabiner.
+#
+# MODIFIER: cmd-ctrl  (left thumb Cmd + Caps-hold)
+# Plain `alt` is deliberately NOT used: tmux uses Option+1..9, Option+[ ],
+# and Neovim uses Alt+j/k, and AeroSpace hotkeys are global so they would
+# swallow those keys before the terminal ever sees them.
+# Option is also awkward on this keyboard (it sits on the Win-position key),
+# so the chord uses the thumb Cmd key instead.
+# To change the modifier later, find/replace "cmd-ctrl" in this file.
+
+config-version = 2
+
+after-startup-command = []
+start-at-login = true
+auto-reload-config = true
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+accordion-padding = 30
+default-root-container-layout = 'tiles'
+default-root-container-orientation = 'auto'
+
+# Move the mouse to the new monitor when focus jumps between screens
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+# Makes Cmd+H (hide app) effectively a no-op so windows never vanish
+automatically-unhide-macos-hidden-apps = true
+
+# Keep these alive even when empty so workspace -> monitor assignment is stable
+persistent-workspaces = ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+
+on-mode-changed = []
+
+focus-follows-mouse.enabled = false
+key-mapping.preset = 'qwerty'
+
+# Small gaps look good with Ghostty's padding + blur
+gaps.inner.horizontal = 6
+gaps.inner.vertical   = 6
+gaps.outer.left       = 6
+gaps.outer.bottom     = 6
+gaps.outer.top        = 6
+gaps.outer.right      = 6
+
+# ------------------------------------------------------------------ Monitors
+# 1-5 live on the BenQ when plugged in, otherwise they fall back to the main
+# display. 6-9 live on the MacBook screen.
+[workspace-to-monitor-force-assignment]
+    1 = ['benq', 'main']
+    2 = ['benq', 'main']
+    3 = ['benq', 'main']
+    4 = ['benq', 'main']
+    5 = ['benq', 'main']
+    6 = 'built-in'
+    7 = 'built-in'
+    8 = 'built-in'
+    9 = 'built-in'
+
+# ------------------------------------------------------------- Window rules
+# Find a bundle id with:  aerospace list-apps
+# Terminals are intentionally NOT pinned, so you can open Ghostty on any workspace.
+
+# Apps that should float instead of tiling
+[[on-window-detected]]
+if.app-id = 'com.apple.systempreferences'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.finder'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.calculator'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.ActivityMonitor'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'com.apple.keychainaccess'
+run = 'layout floating'
+
+[[on-window-detected]]
+if.app-id = 'org.pqrs.Karabiner-Elements.Settings'
+run = 'layout floating'
+
+# Pinned apps
+[[on-window-detected]]
+if.app-id = 'com.apple.Safari'
+run = 'move-node-to-workspace 2'
+
+[[on-window-detected]]
+if.app-id = 'com.google.Chrome'
+run = 'move-node-to-workspace 2'
+
+[[on-window-detected]]
+if.app-id = 'md.obsidian'
+run = 'move-node-to-workspace 3'
+
+[[on-window-detected]]
+if.app-id = 'com.google.android.studio'
+run = 'move-node-to-workspace 4'
+
+[[on-window-detected]]
+if.app-id = 'com.utmapp.UTM'
+run = 'move-node-to-workspace 5'
+
+[[on-window-detected]]
+if.app-id = 'com.hnc.Discord'
+run = 'move-node-to-workspace 8'
+
+[[on-window-detected]]
+if.app-id = 'com.spotify.client'
+run = 'move-node-to-workspace 9'
+
+# --------------------------------------------------------------- Keybindings
+[mode.main.binding]
+
+    # Launch a new Ghostty window
+    cmd-ctrl-enter = 'exec-and-forget open -na Ghostty'
+
+    # Layout
+    cmd-ctrl-slash = 'layout tiles horizontal vertical'
+    cmd-ctrl-comma = 'layout accordion horizontal vertical'
+    cmd-ctrl-f = 'fullscreen'
+    cmd-ctrl-shift-f = 'layout floating tiling'
+
+    # Focus
+    cmd-ctrl-h = 'focus left'
+    cmd-ctrl-j = 'focus down'
+    cmd-ctrl-k = 'focus up'
+    cmd-ctrl-l = 'focus right'
+
+    # Move window
+    cmd-ctrl-shift-h = 'move left'
+    cmd-ctrl-shift-j = 'move down'
+    cmd-ctrl-shift-k = 'move up'
+    cmd-ctrl-shift-l = 'move right'
+
+    # Resize
+    cmd-ctrl-minus = 'resize smart -50'
+    cmd-ctrl-equal = 'resize smart +50'
+
+    # Workspaces
+    cmd-ctrl-1 = 'workspace 1'
+    cmd-ctrl-2 = 'workspace 2'
+    cmd-ctrl-3 = 'workspace 3'
+    cmd-ctrl-4 = 'workspace 4'
+    cmd-ctrl-5 = 'workspace 5'
+    cmd-ctrl-6 = 'workspace 6'
+    cmd-ctrl-7 = 'workspace 7'
+    cmd-ctrl-8 = 'workspace 8'
+    cmd-ctrl-9 = 'workspace 9'
+
+    # Send window to workspace
+    cmd-ctrl-shift-1 = 'move-node-to-workspace 1'
+    cmd-ctrl-shift-2 = 'move-node-to-workspace 2'
+    cmd-ctrl-shift-3 = 'move-node-to-workspace 3'
+    cmd-ctrl-shift-4 = 'move-node-to-workspace 4'
+    cmd-ctrl-shift-5 = 'move-node-to-workspace 5'
+    cmd-ctrl-shift-6 = 'move-node-to-workspace 6'
+    cmd-ctrl-shift-7 = 'move-node-to-workspace 7'
+    cmd-ctrl-shift-8 = 'move-node-to-workspace 8'
+    cmd-ctrl-shift-9 = 'move-node-to-workspace 9'
+
+    # Jump back to the previous workspace
+    cmd-ctrl-tab = 'workspace-back-and-forth'
+    # Move the whole workspace to the other monitor
+    cmd-ctrl-shift-tab = 'move-workspace-to-monitor --wrap-around next'
+    # Focus the other monitor
+    cmd-ctrl-m = 'focus-monitor --wrap-around next'
+
+    # Service mode
+    cmd-ctrl-semicolon = 'mode service'
+
+[mode.service.binding]
+    esc = ['reload-config', 'mode main']
+    r = ['flatten-workspace-tree', 'mode main']       # reset layout
+    f = ['layout floating tiling', 'mode main']       # toggle floating
+    backspace = ['close-all-windows-but-current', 'mode main']
+
+    h = ['join-with left', 'mode main']
+    j = ['join-with down', 'mode main']
+    k = ['join-with up', 'mode main']
+    l = ['join-with right', 'mode main']

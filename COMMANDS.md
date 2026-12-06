@@ -1,6 +1,6 @@
 # Commands & Shortcuts Cheat Sheet
 
-Stack: **Ghostty / foot + tmux + Neovim + zsh/Starship** (+ **Karabiner-Elements** on macOS).  
+Stack: **Ghostty / foot + tmux + Neovim + zsh/Starship** (+ **Karabiner-Elements** and **AeroSpace** on macOS).  
 Switch `theme = ...` in [ghostty/config](ghostty/config) (`Cmd+Shift+,` to reload) and Ghostty, tmux, and Neovim all update together via the 16-color ANSI palette.
 
 ---
@@ -12,6 +12,24 @@ Switch `theme = ...` in [ghostty/config](ghostty/config) (`Cmd+Shift+,` to reloa
 | Tap `Caps Lock` | `Esc` |
 | Hold `Caps Lock` + key | `Ctrl` (`left_control`) |
 | `gaming` profile | All keys unmodified |
+
+### AeroSpace (`aerospace/.aerospace.toml` → `~/.aerospace.toml`, macOS)
+
+Modifier is `cmd-ctrl` (`Cmd + Caps-hold`) so `Option` stays free for tmux and Neovim.
+
+| Shortcut | Action |
+| --- | --- |
+| `cmd-ctrl + Enter` | Open new Ghostty window |
+| `cmd-ctrl + h/j/k/l` | Focus left / down / up / right window |
+| `cmd-ctrl-shift + h/j/k/l` | Move window left / down / up / right |
+| `cmd-ctrl + 1..9` | Switch to workspace 1–9 (`1–5` BenQ/main, `6–9` built-in) |
+| `cmd-ctrl-shift + 1..9` | Move window to workspace 1–9 |
+| `cmd-ctrl + /` / `,` | Toggle tiles / accordion layout |
+| `cmd-ctrl + f` / `cmd-ctrl-shift + f` | Fullscreen / toggle floating vs tiling |
+| `cmd-ctrl + -` / `=` | Resize window `-50` / `+50` |
+| `cmd-ctrl + Tab` / `cmd-ctrl-shift + Tab` | Previous workspace / move workspace to next monitor |
+| `cmd-ctrl + m` | Focus next monitor |
+| `cmd-ctrl + ;` | Enter service mode (`Esc` reload, `r` flatten, `f` float, `Backspace` close others, `h/j/k/l` join) |
 
 ---
 
@@ -139,6 +157,7 @@ Run **`:KeyMap [filter]`** inside Neovim anytime (e.g. `:KeyMap git`) to browse 
 | `<leader>rn` / `<leader>ca` / `<leader>cf` | Rename symbol / code action / format buffer (`conform.nvim`) |
 | `<leader>d`, `]d` / `[d` | Line diagnostics float, next / prev diagnostic |
 | `<leader>ti` | Toggle completion per buffer |
+| `<leader>tI` | Toggle Intellisense globally (LSP, diagnostics, completion, lint) |
 | `<C-Space>` (Insert) | Trigger/toggle `blink.cmp` menu & docs |
 | `<CR>` / `<Tab>` / `<S-Tab>` / `<C-e>` | Accept / next+snippet forward / prev+snippet back / cancel |
 | `<C-f>` / `<C-b>` (Insert) | Scroll completion docs down / up |
