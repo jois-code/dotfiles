@@ -33,6 +33,7 @@ return {
           "tailwindcss",
           "emmet_language_server",
           "clangd",
+          "rust_analyzer",
           "astro",
         },
         -- Servers are enabled explicitly below, after their settings exist.
@@ -161,13 +162,18 @@ return {
         jsonls = {},
         tailwindcss = {},
         emmet_language_server = {},
+        rust_analyzer = {},
         astro = {},
       }
 
+      local server_names = vim.tbl_keys(servers)
+      vim.g.lsp_servers = server_names
       for name, cfg in pairs(servers) do
         vim.lsp.config(name, cfg)
       end
-      vim.lsp.enable(vim.tbl_keys(servers))
+      if vim.g.intellisense_enabled ~= false then
+        vim.lsp.enable(server_names)
+      end
     end,
   },
 
@@ -200,6 +206,7 @@ return {
         markdown = { "prettier" },
         c = { "clang-format" },
         cpp = { "clang-format" },
+        rust = { "rustfmt" },
         astro = { "prettier" },
       },
     },
@@ -223,6 +230,9 @@ return {
       vim.api.nvim_create_autocmd("BufWritePost", {
         group = vim.api.nvim_create_augroup("UserLint", { clear = true }),
         callback = function()
+          if vim.g.intellisense_enabled == false then
+            return
+          end
           lint.try_lint()
         end,
       })
@@ -263,7 +273,7 @@ return {
     },
     config = function(_, opts)
       opts.enabled = function()
-        return vim.b.completion ~= false
+        return vim.g.intellisense_enabled ~= false and vim.b.completion ~= false
       end
       require("blink.cmp").setup(opts)
     end,

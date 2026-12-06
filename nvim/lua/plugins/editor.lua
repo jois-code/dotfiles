@@ -6,6 +6,7 @@ local treesitter_parsers = {
   "python",
   "c",
   "cpp",
+  "rust",
   "javascript",
   "typescript",
   "tsx",

@@ -177,11 +177,30 @@ map("n", "[d", function()
   vim.diagnostic.jump({ count = -1 })
 end, { desc = "Previous diagnostic" })
 
--- ── Completion toggle ──────────────────────────────────────────────────────
+-- ── Completion & Intellisense toggles ──────────────────────────────────────
 map("n", "<leader>ti", function()
   vim.b.completion = vim.b.completion == false
   vim.notify("Completion " .. (vim.b.completion and "ON" or "OFF"), vim.log.levels.INFO)
 end, { desc = "Toggle completion" })
+
+map("n", "<leader>tI", function()
+  local enabled = vim.g.intellisense_enabled == false
+  vim.g.intellisense_enabled = enabled
+  vim.diagnostic.enable(enabled)
+
+  if vim.g.lsp_servers then
+    vim.lsp.enable(vim.g.lsp_servers, enabled)
+  end
+
+  if enabled then
+    local ok_lint, lint = pcall(require, "lint")
+    if ok_lint then
+      lint.try_lint()
+    end
+  end
+
+  vim.notify("Intellisense " .. (enabled and "ON" or "OFF"), vim.log.levels.INFO)
+end, { desc = "Toggle Intellisense (LSP, diagnostics, completion, lint)" })
 
 -- ── LSP (buffer-local, set when a server attaches) ─────────────────────────
 vim.api.nvim_create_autocmd("LspAttach", {
