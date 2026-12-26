@@ -192,3 +192,10 @@ unset _zsh_share
 
 # Greeting on interactive TTY sessions
 [[ -t 1 ]] && echo "Welcome Back Boss 😊"
+
+# bun completions
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+
+# bun
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
