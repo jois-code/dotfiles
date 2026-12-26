@@ -87,6 +87,7 @@ Reload config: edit `foot/foot.ini` and open a new `foot` window (or restart `fo
 | --- | --- |
 | `Option + 1..9` | Jump directly to tmux window 1–9 |
 | `Option + [` / `]` | Previous / next tmux window |
+| `F12` (`Fn + F12` on Mac) | Toggle outer tmux off/on for nested SSH tmux (status bar turns red with `OFF`) |
 
 ### After `prefix` (`Caps + g`, release)
 | Shortcut | Action |
